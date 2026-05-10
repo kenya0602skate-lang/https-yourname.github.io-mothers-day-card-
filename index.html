@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Mother's Day</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  background:#fff7fb;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;
+  padding:24px 16px;
+  color:#111;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.wrap{width:min(380px,90vw);}
+.card{
+  position:relative;
+  width:100%;
+  padding-bottom:133.3%;
+  border-radius:20px;
+  transform:perspective(1200px) rotateY(0deg);
+  transform-style:preserve-3d;
+  box-shadow:0 18px 50px rgba(0,0,0,.18),0 2px 10px rgba(0,0,0,.08);
+  background:#fff;
+}
+.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;}
+.front{cursor:pointer;background:#eee;}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.img2{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.16,1,.3,1);}
+.img2.show{clip-path:inset(0% 0 0 0);}
+.tap-text{
+  position:absolute;left:0;right:0;bottom:14px;text-align:center;
+  color:rgba(255,255,255,.92);font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-shadow:0 1px 8px rgba(0,0,0,.55);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.back{
+  display:none;background:#fff;flex-direction:column;padding:22px 20px 16px;
+}
+.back.show{display:flex;}
+textarea{
+  flex:1;width:100%;border:none;outline:none;resize:none;background:transparent;
+  font:400 16px/1.85 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;
+  color:#111;letter-spacing:.03em;
+}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;}
+button,a.download{
+  border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;
+  font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+}
+.reset{background:#fff;border:1.5px solid #ddd;color:#777;}
+.make{background:#f3a9c5;border:none;color:#fff;box-shadow:0 2px 10px rgba(240,144,176,.35);}
+.dots{display:flex;gap:8px;margin-top:22px;}
+.dot{width:8px;height:8px;border-radius:999px;background:#ead6e2;transition:all .35s ease;}
+.dot.active{width:24px;background:#df8cac;}
+.guide{
+  display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  width:min(330px,90vw);background:#171728;color:white;border-radius:16px;
+  padding:16px 18px;box-shadow:0 10px 34px rgba(0,0,0,.32);z-index:10;
+}
+.guide.show{display:block;}
+.guide-title{font-size:15px;font-weight:700;margin-bottom:7px;}
+.guide-text{font-size:12px;line-height:1.65;color:#ddd;}
+.close-guide{margin-top:10px;background:transparent;border:1px solid #444;color:#aaa;padding:5px 14px;font-size:12px;}
+@keyframes pulse{0%,100%{opacity:.62;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card" style="transition: transform 0.32s ease-out; transform: perspective(1200px) rotateY(0deg);">
+    <div class="face front" id="front" aria-label="Tap the card">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQ" class="img1">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQ" class="img2">
+      <div class="tap-text" id="tapText">タップしてね</div>
+    </div>
+    <div class="face back" id="back">
+      <textarea id="message" placeholder="ここにメッセージを書けます">お母さんへ
+
+いつもありがとう。
+最近いろんなところに出かけていて、楽しそうな姿を見ると嬉しいです。
+
+これからも、旅好きで明るいお母さんでいてね。体調には気をつけて、旅行に行く時も無理せず楽しんでね。
+近いうちに、また一緒にどこかに行こう！
+
+Happy Mother's Day.</textarea>
+      <div class="controls">
+        <button class="reset" id="resetBtn" type="button">最初に戻る</button>
+        <button class="make" id="downloadBtn" type="button">HTMLを保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+<div class="guide" id="guide">
+  <div class="guide-title">HTMLファイルを作りました</div>
+  <div class="guide-text">保存したHTMLをそのまま送るか、Netlify DropなどにアップロードしてURLを送れます。</div>
+  <button class="close-guide" id="closeGuide" type="button">閉じる</button>
+</div>
+<script>
+const IMG1 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQ";
+const IMG2 = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQ";
+
+const card = document.getElementById('card');
+const front = document.getElementById('front');
+const back = document.getElementById('back');
+const img2 = document.querySelector('.img2');
+const tapText = document.getElementById('tapText');
+const resetBtn = document.getElementById('resetBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const guide = document.getElementById('guide');
+const closeGuide = document.getElementById('closeGuide');
+const message = document.getElementById('message');
+
+let isFlipped = false;
+
+front.addEventListener('click', () => {
+  isFlipped = true;
+  card.style.transform = 'perspective(1200px) rotateY(180deg)';
+  img2.classList.add('show');
+  front.style.display = 'none';
+  back.classList.add('show');
+  tapText.style.display = 'none';
+});
+
+resetBtn.addEventListener('click', () => {
+  isFlipped = false;
+  card.style.transform = 'perspective(1200px) rotateY(0deg)';
+  img2.classList.remove('show');
+  front.style.display = 'block';
+  back.classList.remove('show');
+  tapText.style.display = 'block';
+});
+
+downloadBtn.addEventListener('click', () => {
+  const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Mother's Day</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  background:#fff7fb;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;
+  padding:24px 16px;
+  color:#111;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.wrap{width:min(380px,90vw);}
+.card{
+  position:relative;
+  width:100%;
+  padding-bottom:133.3%;
+  border-radius:20px;
+  transform:perspective(1200px) rotateY(0deg);
+  transform-style:preserve-3d;
+  box-shadow:0 18px 50px rgba(0,0,0,.18),0 2px 10px rgba(0,0,0,.08);
+  background:#fff;
+}
+.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;}
+.front{cursor:pointer;background:#eee;}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.img2{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.16,1,.3,1);}
+.img2.show{clip-path:inset(0% 0 0 0);}
+.tap-text{
+  position:absolute;left:0;right:0;bottom:14px;text-align:center;
+  color:rgba(255,255,255,.92);font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-shadow:0 1px 8px rgba(0,0,0,.55);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.back{
+  display:none;background:#fff;flex-direction:column;padding:22px 20px 16px;
+}
+.back.show{display:flex;}
+textarea{
+  flex:1;width:100%;border:none;outline:none;resize:none;background:transparent;
+  font:400 16px/1.85 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;
+  color:#111;letter-spacing:.03em;
+}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;}
+button,a.download{
+  border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;
+  font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+}
+.reset{background:#fff;border:1.5px solid #ddd;color:#777;}
+.make{background:#f3a9c5;border:none;color:#fff;box-shadow:0 2px 10px rgba(240,144,176,.35);}
+.dots{display:flex;gap:8px;margin-top:22px;}
+.dot{width:8px;height:8px;border-radius:999px;background:#ead6e2;transition:all .35s ease;}
+.dot.active{width:24px;background:#df8cac;}
+.guide{
+  display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+  width:min(330px,90vw);background:#171728;color:white;border-radius:16px;
+  padding:16px 18px;box-shadow:0 10px 34px rgba(0,0,0,.32);z-index:10;
+}
+.guide.show{display:block;}
+.guide-title{font-size:15px;font-weight:700;margin-bottom:7px;}
+.guide-text{font-size:12px;line-height:1.65;color:#ddd;}
+.close-guide{margin-top:10px;background:transparent;border:1px solid #444;color:#aaa;padding:5px 14px;font-size:12px;}
+@keyframes pulse{0%,100%{opacity:.62;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card" style="transition: transform 0.32s ease-out; transform: perspective(1200px) rotateY(0deg);">
+    <div class="face front" id="front" aria-label="Tap the card">
+      <img src="${IMG1}" class="img1">
+      <img src="${IMG2}" class="img2">
+      <div class="tap-text" id="tapText">タップしてね</div>
+    </div>
+    <div class="face back" id="back">
+      <textarea id="message" placeholder="ここにメッセージを書けます">${message.value}</textarea>
+      <div class="controls">
+        <button class="reset" id="resetBtn" type="button">最初に戻る</button>
+        <button class="make" id="downloadBtn" type="button">HTMLを保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+<script>
+const IMG1 = "${IMG1}";
+const IMG2 = "${IMG2}";
+
+const card = document.getElementById('card');
+const front = document.getElementById('front');
+const back = document.getElementById('back');
+const img2 = document.querySelector('.img2');
+const tapText = document.getElementById('tapText');
+const resetBtn = document.getElementById('resetBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const message = document.getElementById('message');
+
+let isFlipped = false;
+
+front.addEventListener('click', () => {
+  isFlipped = true;
+  card.style.transform = 'perspective(1200px) rotateY(180deg)';
+  img2.classList.add('show');
+  front.style.display = 'none';
+  back.classList.add('show');
+  tapText.style.display = 'none';
+});
+
+resetBtn.addEventListener('click', () => {
+  isFlipped = false;
+  card.style.transform = 'perspective(1200px) rotateY(0deg)';
+  img2.classList.remove('show');
+  front.style.display = 'block';
+  back.classList.remove('show');
+  tapText.style.display = 'block';
+});
+<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mothers_day_card.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  guide.classList.add('show');
+});
+
+closeGuide.addEventListener('click', () => {
+  guide.classList.remove('show');
+});
+</script>
+</body>
+</html>
